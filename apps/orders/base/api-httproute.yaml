@@ -1,0 +1,18 @@
+# Attach the API to the shared Gateway. No new load balancer is created.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: orders-api
+  labels:
+    app.kubernetes.io/part-of: orders
+spec:
+  parentRefs:
+    - name: shared
+      namespace: gateway
+      sectionName: https
+  hostnames:
+    - orders.136.82.15.1.sslip.io
+  rules:
+    - backendRefs:
+        - name: orders-api
+          port: 80
