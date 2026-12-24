@@ -11,7 +11,7 @@ spec:
   secretName: gateway-tls
   issuerRef:
     kind: ClusterIssuer
-    name: letsencrypt-staging
+    name: letsencrypt-production
   dnsNames:
     - argocd.136.82.15.1.sslip.io
     - orders.136.82.15.1.sslip.io
