@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scratch-web
+  labels:
+    app.kubernetes.io/name: scratch-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: scratch-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scratch-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/stefanprodan/podinfo:7.0.0
+          command: ["./podinfo", "--port=8080", "--level=info"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              memory: 64Mi

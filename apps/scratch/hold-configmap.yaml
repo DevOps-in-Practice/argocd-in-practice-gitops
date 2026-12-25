@@ -1,0 +1,10 @@
+# This object has a finalizer of its own. Nothing in the cluster ever removes it,
+# so a deletion of this ConfigMap waits until a person does.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hold
+  finalizers:
+    - example.com/wait-for-backup
+data:
+  note: "Something outside Argo CD has to finish before this object may go."
