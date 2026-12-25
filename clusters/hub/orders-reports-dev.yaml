@@ -15,9 +15,6 @@ spec:
       releaseName: reports
       valueFiles:
         - values-dev.yaml
-      parameters:
-        - name: replicaCount
-          value: "3"
   destination:
     server: https://kubernetes.default.svc
     namespace: orders-dev
