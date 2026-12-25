@@ -14,13 +14,24 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: orders-dev
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: orders-api
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    managedNamespaceMetadata:
+      labels:
+        team: orders
+        environment: dev
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
     retry:
       limit: 3
       backoff:
