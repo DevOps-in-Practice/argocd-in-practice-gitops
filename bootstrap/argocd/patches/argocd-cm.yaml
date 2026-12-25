@@ -7,3 +7,4 @@ data:
   # A named local account for people and the command line. Its password is set with the CLI
   # and stored hashed in argocd-secret, never in Git.
   accounts.platform-admin: apiKey, login
+  admin.enabled: "false"
