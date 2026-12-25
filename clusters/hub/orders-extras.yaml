@@ -11,6 +11,9 @@ spec:
     repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
     targetRevision: main
     path: apps/orders/extras
+    directory:
+      recurse: true
+      exclude: '*.example.yaml'
   destination:
     server: https://kubernetes.default.svc
     namespace: orders-extras
