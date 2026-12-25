@@ -4,4 +4,3 @@ resources:
   - api-deployment.yaml
   - api-service.yaml
   - api-httproute.yaml
-  - api-banner.yaml
