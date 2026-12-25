@@ -15,3 +15,6 @@ spec:
   dnsNames:
     - argocd.136.82.15.1.sslip.io
     - orders.136.82.15.1.sslip.io
+    - shop.136.82.15.1.sslip.io
+    - orders-staging.136.82.15.1.sslip.io
+    - orders-prod.136.82.15.1.sslip.io

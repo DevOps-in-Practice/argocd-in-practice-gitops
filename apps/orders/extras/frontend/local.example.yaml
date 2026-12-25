@@ -1,0 +1,8 @@
+# An example for running the frontend on a laptop. It is valid YAML and a valid
+# ConfigMap, so a recursive directory source would deploy it unless it is excluded.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-frontend-local
+data:
+  API_URL: http://localhost:8080
