@@ -8,3 +8,5 @@ data:
   # and stored hashed in argocd-secret, never in Git.
   accounts.platform-admin: apiKey, login
   admin.enabled: "false"
+  timeout.reconciliation: 120s
+  timeout.reconciliation.jitter: 60s
