@@ -6,3 +6,4 @@ resources:
   - api-httproute.yaml
   - api-catalog.yaml
   - api-hpa.yaml
+  - api-referencegrant.yaml
