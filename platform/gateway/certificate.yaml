@@ -1,0 +1,17 @@
+# One certificate for every hostname on the shared Gateway. A new application adds one dnsName.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-tls
+  annotations:
+    # The Gateway needs a Secret before it can start; a temporary certificate fills the gap
+    # until the real one is issued.
+    cert-manager.io/issue-temporary-certificate: "true"
+spec:
+  secretName: gateway-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  dnsNames:
+    - argocd.136.82.15.1.sslip.io
+    - orders.136.82.15.1.sslip.io
