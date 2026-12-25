@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: orders-extras
+  name: orders-staging
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -10,13 +10,10 @@ spec:
   source:
     repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
     targetRevision: main
-    path: apps/orders/extras
-    directory:
-      recurse: true
-      exclude: '*.example.yaml'
+    path: apps/orders/overlays/staging
   destination:
     server: https://kubernetes.default.svc
-    namespace: orders-extras
+    namespace: orders-staging
   syncPolicy:
     automated:
       prune: true

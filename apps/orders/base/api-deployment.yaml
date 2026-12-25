@@ -20,9 +20,9 @@ spec:
         - name: api
           image: ghcr.io/stefanprodan/podinfo:7.0.0
           command: ["./podinfo", "--port=8080", "--level=info"]
-          env:
-            - name: PODINFO_UI_MESSAGE
-              value: "Orders API v1, deployed by Argo CD"
+          envFrom:
+            - configMapRef:
+                name: orders-config
           ports:
             - name: http
               containerPort: 8080

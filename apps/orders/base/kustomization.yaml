@@ -3,7 +3,12 @@ kind: Kustomization
 resources:
   - api-deployment.yaml
   - api-service.yaml
-  - api-httproute.yaml
-  - api-catalog.yaml
-  - api-hpa.yaml
-  - api-referencegrant.yaml
+  - frontend-deployment.yaml
+  - frontend-service.yaml
+  - worker-deployment.yaml
+  - httproute.yaml
+configMapGenerator:
+  - name: orders-config
+    literals:
+      - PODINFO_UI_MESSAGE=Orders API v2
+      - PODINFO_UI_COLOR=#34577c

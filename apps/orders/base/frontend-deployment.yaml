@@ -22,7 +22,7 @@ spec:
           command: ["./podinfo", "--port=8080", "--level=info"]
           env:
             - name: PODINFO_UI_MESSAGE
-              value: "Orders frontend v1, from a plain directory"
+              value: "Orders frontend v1"
           ports:
             - name: http
               containerPort: 8080
