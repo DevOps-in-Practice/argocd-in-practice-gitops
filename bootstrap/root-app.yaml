@@ -1,0 +1,21 @@
+# The app of apps: it watches clusters/hub, where every file is an Application.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+    targetRevision: main
+    path: clusters/hub
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
