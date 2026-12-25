@@ -4,3 +4,5 @@ namespace: gateway
 resources:
   - namespace.yaml
   - gateway.yaml
+  - certificate.yaml
+  - redirect.yaml
