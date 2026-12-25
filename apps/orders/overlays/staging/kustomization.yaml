@@ -7,7 +7,7 @@ configMapGenerator:
   - name: orders-config
     behavior: merge
     literals:
-      - PODINFO_UI_MESSAGE=Orders API v2, staging
+      - PODINFO_UI_MESSAGE=Orders API v2, staging, second build
 patches:
   - target:
       kind: HTTPRoute
