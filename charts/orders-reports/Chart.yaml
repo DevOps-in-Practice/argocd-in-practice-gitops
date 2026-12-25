@@ -1,6 +1,0 @@
-apiVersion: v2
-name: orders-reports
-description: The reporting service of the orders platform
-type: application
-version: 0.1.0
-appVersion: "7.0.0"
