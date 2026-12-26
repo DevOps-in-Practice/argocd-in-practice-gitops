@@ -12,4 +12,3 @@ patches:
 - path: patches/argocd-rbac-cm.yaml
 - path: patches/repo-server-resources.yaml
 - path: patches/argocd-cm-health.yaml
-- path: patches/argocd-cm-sso.yaml

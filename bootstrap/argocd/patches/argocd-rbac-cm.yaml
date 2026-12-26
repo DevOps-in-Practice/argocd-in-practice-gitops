@@ -7,11 +7,10 @@ data:
   scopes: "[groups]"
   policy.csv: |
     g, platform-admin, role:admin
-    g, DevOps-in-Practice:platform, role:admin
 
     p, role:orders-dev, applications, get, orders-team/*, allow
     p, role:orders-dev, applications, sync, orders-team/*, allow
     p, role:orders-dev, logs, get, orders-team/*, allow
     p, role:orders-dev, projects, get, orders-team, allow
 
-    g, DevOps-in-Practice:developers, role:orders-dev
+    g, dana, role:orders-dev
