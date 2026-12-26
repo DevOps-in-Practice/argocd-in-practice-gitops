@@ -7,23 +7,23 @@ spec:
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   generators:
-    - list:
-        elements:
-          - env: dev
-          - env: staging
-          - env: prod
+    - git:
+        repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+        revision: main
+        directories:
+          - path: apps/orders/overlays/*
   template:
     metadata:
-      name: 'orders-{{.env}}'
+      name: 'orders-{{.path.basename}}'
     spec:
       project: default
       source:
         repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
         targetRevision: main
-        path: 'apps/orders/overlays/{{.env}}'
+        path: '{{.path.path}}'
       destination:
         server: https://kubernetes.default.svc
-        namespace: 'orders-{{.env}}'
+        namespace: 'orders-{{.path.basename}}'
       syncPolicy:
         automated:
           prune: true
@@ -31,7 +31,7 @@ spec:
         managedNamespaceMetadata:
           labels:
             team: orders
-            environment: '{{.env}}'
+            environment: '{{.path.basename}}'
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
