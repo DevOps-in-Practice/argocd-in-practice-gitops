@@ -1,3 +1,4 @@
 # What the dev environment changes.
 replicaCount: 1
 message: "Orders reports, dev values file"
+replicas: 3
