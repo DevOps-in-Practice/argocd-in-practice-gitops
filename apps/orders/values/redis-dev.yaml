@@ -1,0 +1,19 @@
+# Our values for the upstream Redis chart, dev environment.
+# The chart and its version are chosen in clusters/hub/orders-redis-dev.yaml.
+architecture: standalone
+
+auth:
+  enabled: false          # a cache inside the namespace; Section 8 adds real secrets
+
+persistence:
+  enabled: false          # dev loses its cache on restart, and that is fine
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    memory: 96Mi
+
+commonLabels:
+  app.kubernetes.io/part-of: orders
