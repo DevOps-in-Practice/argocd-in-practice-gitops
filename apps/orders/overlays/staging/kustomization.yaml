@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: orders-staging
 resources:
   - ../../base
+  - autoscaler.yaml
 configMapGenerator:
   - name: orders-config
     behavior: merge
