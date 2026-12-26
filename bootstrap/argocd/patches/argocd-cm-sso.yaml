@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  users.session.duration: 12h
+  dex.config: |
+    connectors:
+      - type: github
+        id: github
+        name: GitHub
+        config:
+          clientID: $argocd-sso:dex.github.clientID
+          clientSecret: $argocd-sso:dex.github.clientSecret
+          orgs:
+            - name: DevOps-in-Practice
+              teams:
+                - platform
+                - developers
+          teamNameField: slug
