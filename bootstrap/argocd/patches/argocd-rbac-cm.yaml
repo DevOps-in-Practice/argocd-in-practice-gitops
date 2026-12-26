@@ -6,7 +6,7 @@ data:
   policy.default: ""
   scopes: "[groups]"
   policy.csv: |
-    g, platform-admin, role:admin
+    g, platform-admin, role:orders-dev
 
     p, role:orders-dev, applications, get, orders-team/*, allow
     p, role:orders-dev, applications, sync, orders-team/*, allow
