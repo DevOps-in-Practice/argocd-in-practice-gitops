@@ -1,4 +1,3 @@
 # What the dev environment changes.
-replicaCount: 1
+replicaCount: 3
 message: "Orders reports, dev values file"
-replicas: 3
