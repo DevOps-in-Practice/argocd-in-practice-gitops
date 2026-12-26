@@ -30,3 +30,9 @@ spec:
       applications:
         - orders-prod
       manualSync: true
+  roles:
+    - name: ci
+      description: Lets the pipeline start a sync and read the result
+      policies:
+        - p, proj:orders-team:ci, applications, get, orders-team/*, allow
+        - p, proj:orders-team:ci, applications, sync, orders-team/*, allow
