@@ -13,7 +13,7 @@ resources:
     cpu: 25m
     memory: 32Mi
   limits:
-    memory: 96Mi
+    memory: 128Mi
 
 commonLabels:
   app.kubernetes.io/part-of: orders
