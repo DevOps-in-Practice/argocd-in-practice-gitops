@@ -13,3 +13,4 @@ patches:
 - path: patches/repo-server-resources.yaml
 - path: patches/argocd-cm-health.yaml
 - path: patches/argocd-cm-sso.yaml
+- path: patches/repo-server-ksops.yaml
