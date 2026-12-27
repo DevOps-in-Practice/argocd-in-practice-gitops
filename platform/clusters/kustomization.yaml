@@ -3,7 +3,3 @@ kind: Kustomization
 namespace: argocd
 resources:
   - hub.yaml
-generators:
-  - secret-generator.yaml
-patches:
-  - path: spoke-labels.yaml
