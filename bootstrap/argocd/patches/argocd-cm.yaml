@@ -23,4 +23,3 @@ data:
       end
     end
     return hs
-  kustomize.buildOptions: --enable-alpha-plugins --enable-exec
