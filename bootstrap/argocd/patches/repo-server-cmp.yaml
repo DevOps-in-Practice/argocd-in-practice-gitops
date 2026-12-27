@@ -1,0 +1,32 @@
+# Adds the plugin as a sidecar of the repo server. It shares two volumes with
+# the repo server: the socket folder, and the folder with the plugin server.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-repo-server
+spec:
+  template:
+    spec:
+      containers:
+        - name: cmp-kustomize-domain
+          image: quay.io/argoproj/argocd:v3.6.7
+          command: [/var/run/argocd/argocd-cmp-server]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+          volumeMounts:
+            - name: var-files
+              mountPath: /var/run/argocd
+            - name: plugins
+              mountPath: /home/argocd/cmp-server/plugins
+            - name: cmp-plugin
+              mountPath: /home/argocd/cmp-server/config/plugin.yaml
+              subPath: plugin.yaml
+            - name: cmp-tmp
+              mountPath: /tmp
+      volumes:
+        - name: cmp-plugin
+          configMap:
+            name: cmp-kustomize-domain
+        - name: cmp-tmp
+          emptyDir: {}
