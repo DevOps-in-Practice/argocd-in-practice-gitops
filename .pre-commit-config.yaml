@@ -1,0 +1,10 @@
+# For teams that use the pre-commit framework: the same check, installed with `pre-commit install`.
+repos:
+  - repo: local
+    hooks:
+      - id: no-plaintext-secrets
+        name: Refuse plaintext Secrets and unencrypted .enc.yaml files
+        entry: hack/check-secrets.sh
+        language: script
+        pass_filenames: false
+        always_run: true
