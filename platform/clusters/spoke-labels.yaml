@@ -1,0 +1,7 @@
+# Labels stay readable in Git. Kustomize adds them to the decrypted Secret.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-spoke
+  labels:
+    role: spoke

@@ -1,0 +1,19 @@
+# Shape of a cluster Secret. The real file is spoke.enc.yaml, encrypted with
+# SOPS. Never commit this shape with real values in it.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-spoke
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+stringData:
+  name: spoke
+  server: REPLACE_WITH_THE_API_SERVER_URL
+  config: |
+    {
+      "bearerToken": "REPLACE_WITH_THE_SERVICE_ACCOUNT_TOKEN",
+      "tlsClientConfig": {
+        "insecure": false,
+        "caData": "REPLACE_WITH_THE_BASE64_CA_CERTIFICATE"
+      }
+    }

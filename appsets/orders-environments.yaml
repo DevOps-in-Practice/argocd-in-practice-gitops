@@ -15,7 +15,10 @@ spec:
   generators:
     - matrix:
         generators:
-          - clusters: {}
+          - clusters:
+              selector:
+                matchLabels:
+                  role: hub
           - git:
               repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
               revision: main

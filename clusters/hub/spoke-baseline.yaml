@@ -1,0 +1,22 @@
+# No finalizer on purpose: the spoke is ephemeral, and deleting this
+# Application must not wait for a cluster that may already be gone.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: spoke-baseline
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+    targetRevision: main
+    path: clusters/spoke/baseline
+  destination:
+    name: spoke
+    namespace: baseline
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
