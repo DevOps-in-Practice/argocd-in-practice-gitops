@@ -3,7 +3,7 @@
 auth:
   username: orders        # the user of the orders platform
   database: orders
-  existingSecret: orders-postgres   # created in the cluster, never committed; Section 8 brings secrets into Git
+  existingSecret: orders-db   # decrypted from apps/orders/secrets/orders-db.enc.yaml by KSOPS
   secretKeys:
     adminPasswordKey: password
 
