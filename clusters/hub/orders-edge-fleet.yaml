@@ -1,0 +1,57 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: edge
+  namespace: argocd
+spec:
+  description: The orders status page, on every cluster in the edge fleet
+  sourceRepos:
+    - https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+  destinations:
+    - name: in-cluster
+      namespace: orders-edge-*
+    - name: spoke
+      namespace: orders-edge-*
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: orders-edge
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  fleet: edge
+          - list:
+              elements:
+                - env: dev
+                - env: prod
+  template:
+    metadata:
+      name: "orders-edge-{{.env}}-{{.name}}"
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+    spec:
+      project: edge
+      source:
+        repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+        targetRevision: main
+        path: "apps/orders-edge/overlays/{{.env}}"
+      destination:
+        name: "{{.name}}"
+        namespace: "orders-edge-{{.env}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
