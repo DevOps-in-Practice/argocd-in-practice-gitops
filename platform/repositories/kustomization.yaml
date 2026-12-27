@@ -3,5 +3,6 @@ kind: Kustomization
 namespace: argocd
 resources:
   - private-repo.yaml
+  - oci-charts.yaml
 generators:
   - secret-generator.yaml
