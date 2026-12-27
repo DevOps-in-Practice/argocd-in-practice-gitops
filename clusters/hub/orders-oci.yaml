@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: orders-oci
+  namespace: argocd
+spec:
+  description: The orders chart, pulled from an OCI registry
+  sourceRepos:
+    - ghcr.io/devops-in-practice/charts
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: orders-oci
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-oci
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: orders-oci
+  source:
+    repoURL: ghcr.io/devops-in-practice/charts
+    chart: orders-reports
+    targetRevision: 1.1.0
+    helm:
+      releaseName: orders
+      valuesObject:
+        message: "Orders reports, from an OCI registry"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders-oci
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
