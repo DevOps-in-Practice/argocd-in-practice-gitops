@@ -4,4 +4,4 @@ creation_rules:
     # Encrypt only the values of a Secret. Names, kind and metadata stay readable.
     encrypted_regex: ^(data|stringData)$
     # The age PUBLIC key. Safe to commit. The private key never enters Git.
-    age: age1z8jxra27qjqdee7c8sy8xrrw9rnm3eawte0g8pm8s3s6kal4zg9qq2cssn
+    age: age1z8jxra27qjqdee7c8sy8xrrw9rnm3eawte0g8pm8s3s6kal4zg9qq2cssn,age1ta0rc0nxgw5aayr54r2eaxczy2kl6v80njvfzmjaec0m3ml9zdds5jef44
