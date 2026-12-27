@@ -20,5 +20,3 @@ patches:
     name: orders
 - path: api-flags-patch.yaml
 - path: route-wave-patch.yaml
-generators:
-- secret-generator.yaml
