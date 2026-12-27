@@ -1,0 +1,13 @@
+# Shape of the credential template. The real file is github-creds.enc.yaml,
+# encrypted with SOPS. Never commit this shape with real values in it.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: creds-github-devops-in-practice
+  labels:
+    argocd.argoproj.io/secret-type: repo-creds
+stringData:
+  type: git
+  url: https://github.com/DevOps-in-Practice
+  username: git
+  password: REPLACE_WITH_A_READ_ONLY_TOKEN
