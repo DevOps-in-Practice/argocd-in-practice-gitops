@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: creds-github-devops-in-practice
+    labels:
+        argocd.argoproj.io/secret-type: repo-creds
+stringData:
+    type: ENC[AES256_GCM,data:KQB3,iv:KgAbBxg2tnvvy0KfXM7cRlHns4AHwOanVZlSq8grWpU=,tag:r67ksA5jzJDfAFdT3yBTeg==,type:str]
+    url: ENC[AES256_GCM,data:NF5u/OFRLGgUmDe6sfbUqpE92PrQsFThILHlvZM42EYp/wSYQA==,iv:9oACSp0cChUEbsCT18EE8dz/Zzja78ACy6BOQ4d9ys4=,tag:0MISmBxBeWYb18qPaM7r2g==,type:str]
+    username: ENC[AES256_GCM,data:RJW1,iv:aV9b3crcoLg1JvfzCQ1acnCeYyHIhg32QT4JatKQPtg=,tag:OnXZtHxKrko6W9Nvqe5XBA==,type:str]
+    password: ENC[AES256_GCM,data:0QxYdfRv1+qi0tPxxiTJMTBdt07+CBthdM32Segi3EaqEO88hZ/RoYtboyY8tiD55Eb4ILYLC6KO2z2vdQPa2D6AKA+5lNktgoyGh6meGeSoHH4k4ndzOn0dHfC6,iv:KnkD8m4yFbYLoJ4Xj8GTZdj5UFKnHlG86u8UBhgOB20=,tag:+h2dI7NJR7rdoepNDu+sLA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMV0lDWWo1T3luaUhCOWhZ
+            V0djRE5VaDV4MHlmTGgzNHZ1NEE2K3lTVjAwCjFDU1VZdk9GL2kvN0RXRkZGQnhv
+            ZzlJZnZiRVk0YlZCZk9WMXcyZElxVHcKLS0tIGtwYk9nOXQxRGlVQUlMaW1lbmNO
+            OWo1R0duZUQ5blpDekFKYXFqeGQyQkUKI1recb6axuFyFLiFt2iwcKGFvXZ9N/19
+            urk7oGxBkzbFloB+pPyn3+pbMj5oQefMJyIM8eOk1elGqxevCgpO/g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1cq62cu29spjt3h5ahu4mrufegqw0fceegt48zxhwpx6uxwysypds2awfs7
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-27T16:53:39Z"
+    mac: ENC[AES256_GCM,data:iwGxrNIMrqc3skR9yP3hTkrh5cmH7NVBwyF4qxjJiFwtzGUGkTUILE9DE8tHkN13XL5Fa5bwDnX2+EMZ5h/sXl51lkhCDAnNR+eRcEBfu+51Q6eVoQLtZk0mBe+YS96FbvPFLEXr/dbetDAd+sjAPjBMe51HRNsX7GNLdj3lltg=,iv:BNkR050hLe6F7hCi96Ph3e9P8Rw7kVZHFJBeUAiVw4Y=,tag:VGbxlNFLn+IhIbIdM9gXXg==,type:str]
+    version: 3.13.3
