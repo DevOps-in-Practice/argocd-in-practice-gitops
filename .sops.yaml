@@ -1,6 +1,6 @@
 # Which key encrypts which files. SOPS reads this file from the repository root.
 creation_rules:
-  - path_regex: (apps/orders/secrets|platform/repositories)/.*\.enc\.yaml$
+  - path_regex: (apps/orders/secrets|platform/(repositories|clusters))/.*\.enc\.yaml$
     # Encrypt only the values of a Secret. Names, kind and metadata stay readable.
     encrypted_regex: ^(data|stringData)$
     # The age PUBLIC key. Safe to commit. The private key never enters Git.
