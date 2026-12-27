@@ -5,4 +5,3 @@ metadata:
   name: cluster-spoke
   labels:
     role: spoke
-    fleet: edge
