@@ -7,7 +7,6 @@ resources:
   - frontend-service.yaml
   - worker-deployment.yaml
   - httproute.yaml
-  - api-key-externalsecret.yaml
 configMapGenerator:
   - name: orders-config
     literals:
