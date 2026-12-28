@@ -1,16 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- api-deployment.yaml
-- api-service.yaml
-- frontend-deployment.yaml
-- frontend-service.yaml
-- worker-deployment.yaml
-- httproute.yaml
-- api-key-externalsecret.yaml
-- networkpolicy.yaml
+  - api-deployment.yaml
+  - api-service.yaml
+  - frontend-deployment.yaml
+  - frontend-service.yaml
+  - worker-deployment.yaml
+  - httproute.yaml
+  - api-key-externalsecret.yaml
 configMapGenerator:
-- literals:
-  - PODINFO_UI_MESSAGE=Orders API v2
-  - PODINFO_UI_COLOR=#34577c
-  name: orders-config
+  - name: orders-config
+    literals:
+      - PODINFO_UI_MESSAGE=Orders API v2
+      - PODINFO_UI_COLOR=#34577c
