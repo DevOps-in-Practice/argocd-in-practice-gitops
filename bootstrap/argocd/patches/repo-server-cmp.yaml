@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: cmp-kustomize-domain
-          image: quay.io/argoproj/argocd:v3.6.6
+          image: quay.io/argoproj/argocd:v3.6.7
           command: [/var/run/argocd/argocd-cmp-server]
           securityContext:
             runAsNonRoot: true
