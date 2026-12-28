@@ -7,7 +7,7 @@ spec:
   parentRefs:
     - name: shared
       namespace: gateway
-      sectionName: https-internal
+      sectionName: https
   hostnames:
     - lab.136.82.15.1.sslip.io
   rules:
