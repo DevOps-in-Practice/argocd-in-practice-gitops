@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: lab
-          image: ghcr.io/stefanprodan/podinfo:0.0.0
+          image: ghcr.io/stefanprodan/podinfo:7.0.0
           command: ["./podinfo", "--port=8080", "--level=info"]
           ports:
             - name: http
