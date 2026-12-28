@@ -6,7 +6,6 @@ metadata:
   labels:
     app.kubernetes.io/name: lab
 spec:
-  replicas: 1
   progressDeadlineSeconds: 60
   selector:
     matchLabels:
