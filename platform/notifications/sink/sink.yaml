@@ -1,0 +1,64 @@
+# A stand-in for a chat tool or an incident system: it accepts a POST and
+# prints the path and the body. Read it with kubectl logs.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notify-sink
+data:
+  sink.py: |
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Sink(BaseHTTPRequestHandler):
+        def do_POST(self):
+            size = int(self.headers.get("Content-Length", 0))
+            print(self.path, self.rfile.read(size).decode(), flush=True)
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    HTTPServer(("", 8080), Sink).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notify-sink
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: notify-sink
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: notify-sink
+    spec:
+      containers:
+        - name: sink
+          image: python:3.13-alpine
+          command: ["python", "-u", "/app/sink.py"]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 5m
+              memory: 24Mi
+          volumeMounts:
+            - name: app
+              mountPath: /app
+      volumes:
+        - name: app
+          configMap:
+            name: notify-sink
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notify-sink
+spec:
+  selector:
+    app.kubernetes.io/name: notify-sink
+  ports:
+    - port: 8080
+      targetPort: 8080
