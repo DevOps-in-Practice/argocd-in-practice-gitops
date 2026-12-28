@@ -3,17 +3,19 @@ kind: Kustomization
 namespace: argocd
 # Pinned: an upgrade is a one-line pull request.
 resources:
-  - namespace.yaml
-  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
-  - httproute.yaml
-  - cmp-plugin.yaml
+- namespace.yaml
+- https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+- httproute.yaml
+- cmp-plugin.yaml
 patches:
-  - path: patches/argocd-cmd-params-cm.yaml
-  - path: patches/argocd-cm.yaml
-  - path: patches/argocd-rbac-cm.yaml
-  - path: patches/repo-server-resources.yaml
-  - path: patches/argocd-cm-health.yaml
-  - path: patches/argocd-cm-sso.yaml
-  - path: patches/repo-server-ksops.yaml
-  - path: patches/repo-server-cmp.yaml
-components: [../../platform/notifications]
+- path: patches/argocd-cmd-params-cm.yaml
+- path: patches/argocd-cm.yaml
+- path: patches/argocd-rbac-cm.yaml
+- path: patches/repo-server-resources.yaml
+- path: patches/argocd-cm-health.yaml
+- path: patches/argocd-cm-sso.yaml
+- path: patches/repo-server-ksops.yaml
+- path: patches/repo-server-cmp.yaml
+- path: patches/repo-server-replicas.yaml
+components:
+- ../../platform/notifications

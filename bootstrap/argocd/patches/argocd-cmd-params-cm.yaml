@@ -8,3 +8,4 @@ data:
   server.log.format: json
   controller.log.format: json
   reposerver.log.format: json
+  reposerver.parallelism.limit: "2"

@@ -1,0 +1,12 @@
+# High availability variant of bootstrap/argocd. Not used by the lab: Redis HA runs three
+# replicas that refuse to share a node, and the lab has two nodes.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+
+resources:
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/ha/install.yaml
+
+patches:
+  - path: controller-shards.yaml
+  - path: server-replicas.yaml
