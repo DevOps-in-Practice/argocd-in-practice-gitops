@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: argocd-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: argocd
+      rules:
+        - alert: ArgoAppNotSynced
+          expr: argocd_app_info{sync_status!="Synced"} == 1
+          for: 2m            # production: 15m, so a normal rollout does not page anyone
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.name }} is not synced with Git"
+        - alert: ArgoAppDegraded
+          expr: argocd_app_info{health_status="Degraded"} == 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.name }} is degraded"
+        - alert: ArgoAppSyncFailed
+          expr: increase(argocd_app_sync_total{phase=~"Error|Failed"}[10m]) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: "A sync of {{ $labels.name }} failed"
+        - alert: ArgoReconcileSlow
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(argocd_app_reconcile_bucket[10m]))) > 30
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Reconciliation takes longer than 30 seconds"
