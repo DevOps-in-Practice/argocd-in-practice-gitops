@@ -16,3 +16,4 @@ patches:
   - path: patches/argocd-cm-sso.yaml
   - path: patches/repo-server-ksops.yaml
   - path: patches/repo-server-cmp.yaml
+components: [../../platform/notifications]

@@ -1,0 +1,6 @@
+# A Kustomize component: bootstrap/argocd includes it, so the notification
+# settings are patched into the ConfigMap that the Argo CD install already owns.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - path: argocd-notifications-cm.yaml
