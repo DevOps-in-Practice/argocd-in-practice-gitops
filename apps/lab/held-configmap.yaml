@@ -1,9 +1,0 @@
-# Break 4: an object whose finalizer nobody will ever remove.
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: held
-  finalizers:
-    - example.com/hold
-data:
-  note: "A controller that no longer exists was supposed to clean this up."
