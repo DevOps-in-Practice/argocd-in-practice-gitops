@@ -12,3 +12,9 @@ spec:
                 name: orders-config
             - configMapRef:
                 name: feature-flags
+    metadata:
+      labels:
+        tier: api
+  selector:
+    matchLabels:
+      tier: api
