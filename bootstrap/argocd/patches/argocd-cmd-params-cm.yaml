@@ -5,3 +5,6 @@ metadata:
 data:
   # TLS ends at the shared Gateway, so the API server speaks plain HTTP inside the cluster.
   server.insecure: "true"
+  server.log.format: json
+  controller.log.format: json
+  reposerver.log.format: json
