@@ -1,0 +1,56 @@
+# Values for the kube-prometheus-stack chart, sized for a two-node lab cluster.
+fullnameOverride: monitoring
+
+# GKE runs the control plane for us, so there is nothing to scrape there.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+nodeExporter:
+  enabled: false
+
+# We write our own alert rules for Argo CD and skip the bundled ones.
+defaultRules:
+  create: false
+
+grafana:
+  enabled: false            # the next lecture turns it on
+
+# Sync waves: the operator starts only after its CRDs exist (wave 1), and
+# the Prometheus and Alertmanager it manages come after the operator (wave 2).
+alertmanager:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi
+
+prometheusOperator:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+
+prometheus:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 30s
+    evaluationInterval: 30s
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+    # Pick up ServiceMonitors and rules from every namespace, not only the chart's own.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
