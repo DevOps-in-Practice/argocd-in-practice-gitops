@@ -57,12 +57,3 @@ spec:
             duration: 10s
             factor: 2
             maxDuration: 1m
-  # Only the dev environment subscribes to notifications. The patch is a Go
-  # template, so it can look at the generator parameters.
-  templatePatch: |
-    {{- if eq .path.basename "dev" }}
-    metadata:
-      annotations:
-        notifications.argoproj.io/subscribe.on-sync-failed.ops: ""
-        notifications.argoproj.io/subscribe.on-deployed.ops: ""
-    {{- end }}
