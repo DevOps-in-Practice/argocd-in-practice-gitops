@@ -18,7 +18,29 @@ defaultRules:
   create: false
 
 grafana:
-  enabled: false            # the next lecture turns it on
+  enabled: true
+  fullnameOverride: grafana
+  defaultDashboardsEnabled: false
+  # The admin login is not in Git. An ExternalSecret copies it from Secret Manager.
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  grafana.ini:
+    server:
+      root_url: https://grafana.136.82.15.1.sslip.io
+    auth.anonymous:
+      enabled: false
+  # The sidecar loads every ConfigMap with this label as a dashboard.
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+  resources:
+    requests:
+      cpu: 20m
+      memory: 96Mi
 
 # Sync waves: the operator starts only after its CRDs exist (wave 1), and
 # the Prometheus and Alertmanager it manages come after the operator (wave 2).

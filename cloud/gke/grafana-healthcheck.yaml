@@ -1,0 +1,18 @@
+# Grafana answers its root path with a redirect to the login page, which the
+# load balancer would read as unhealthy. This points the check at the health API.
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        port: 3000
+        requestPath: /api/health
+  targetRef:
+    group: ""
+    kind: Service
+    name: grafana
