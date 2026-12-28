@@ -11,5 +11,5 @@ resources:
 configMapGenerator:
   - name: orders-config
     literals:
-      - PODINFO_UI_MESSAGE=Orders API v2
+      - PODINFO_UI_MESSAGE=Orders API, preview of a pull request
       - PODINFO_UI_COLOR=#34577c
