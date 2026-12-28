@@ -22,4 +22,4 @@ patches:
     name: orders
 images:
 - name: ghcr.io/stefanprodan/podinfo
-  newTag: 7.0.0
+  newTag: 7.1.0
