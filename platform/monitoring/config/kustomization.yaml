@@ -3,3 +3,17 @@ kind: Kustomization
 resources:
   - argocd-servicemonitors.yaml
   - argocd-alerts.yaml
+  - grafana-admin.yaml
+  - grafana-httproute.yaml
+
+# Each dashboard is a JSON file. Kustomize wraps it in a ConfigMap, and the
+# label is what the Grafana sidecar looks for.
+configMapGenerator:
+  - name: dashboard-argocd-overview
+    namespace: monitoring
+    files:
+      - dashboards/argocd-overview.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"
