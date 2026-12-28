@@ -18,3 +18,4 @@ spec:
     - shop.136.82.15.1.sslip.io
     - orders-staging.136.82.15.1.sslip.io
     - orders-prod.136.82.15.1.sslip.io
+    - grafana.136.82.15.1.sslip.io
