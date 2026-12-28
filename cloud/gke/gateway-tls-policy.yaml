@@ -1,0 +1,14 @@
+# Attaches a Google Cloud SSL policy to the shared Gateway. The policy itself is created
+# in infra/gke (ssl_policy.tf) and is referenced here by name only.
+apiVersion: networking.gke.io/v1
+kind: GCPGatewayPolicy
+metadata:
+  name: shared-tls
+  namespace: gateway
+spec:
+  default:
+    sslPolicy: argocd-lab-modern-tls
+  targetRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: shared
