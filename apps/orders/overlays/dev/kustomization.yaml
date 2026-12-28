@@ -2,23 +2,24 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: orders-dev
 resources:
-- ../../base
-- feature-flags.yaml
-- hooks/preflight-job.yaml
-- hooks/report-job.yaml
-- hooks/syncfail-job.yaml
-- migrations.yaml
-- hooks/migrate-job.yaml
-- hooks/smoke-job.yaml
+  - ../../base
+  - feature-flags.yaml
+  - hooks/preflight-job.yaml
+  - hooks/report-job.yaml
+  - hooks/syncfail-job.yaml
+  - migrations.yaml
+  - hooks/migrate-job.yaml
+  - hooks/smoke-job.yaml
+  - hooks/release-check.yaml
 patches:
-- patch: |-
-    - op: replace
-      path: /spec/hostnames/0
-      value: orders.136.82.15.1.sslip.io
-  target:
-    kind: HTTPRoute
-    name: orders
-- path: api-flags-patch.yaml
-- path: route-wave-patch.yaml
+  - patch: |-
+      - op: replace
+        path: /spec/hostnames/0
+        value: orders.136.82.15.1.sslip.io
+    target:
+      kind: HTTPRoute
+      name: orders
+  - path: api-flags-patch.yaml
+  - path: route-wave-patch.yaml
 generators:
-- secret-generator.yaml
+  - secret-generator.yaml
