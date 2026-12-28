@@ -2,12 +2,15 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: orders-qa
 resources:
-  - ../../base
+- ../../base
 patches:
-  - target:
-      kind: HTTPRoute
-      name: orders
-    patch: |-
-      - op: replace
-        path: /spec/hostnames/0
-        value: orders-qa.136.82.15.1.sslip.io
+- patch: |-
+    - op: replace
+      path: /spec/hostnames/0
+      value: orders-qa.136.82.15.1.sslip.io
+  target:
+    kind: HTTPRoute
+    name: orders
+images:
+- name: ghcr.io/stefanprodan/podinfo
+  newTag: 7.0.0
