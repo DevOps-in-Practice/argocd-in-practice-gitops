@@ -1,0 +1,21 @@
+# The Grafana admin login, copied from Secret Manager by the External Secrets
+# Operator from the secrets section. Git holds the reference, never the value.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: grafana-admin
+  namespace: monitoring
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: gcp-secret-manager
+  target:
+    name: grafana-admin
+  data:
+    - secretKey: admin-user
+      remoteRef:
+        key: grafana-admin-user
+    - secretKey: admin-password
+      remoteRef:
+        key: grafana-admin-password
