@@ -21,6 +21,7 @@ patches:
     name: orders
 - path: api-flags-patch.yaml
 - path: route-wave-patch.yaml
+- path: db-secret-wave-patch.yaml
 generators:
 - secret-generator.yaml
 images:
